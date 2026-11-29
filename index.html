@@ -13,6 +13,10 @@
 <meta name="description" content="Let's Go Gaming — play free mini games, track your scores and challenge yourself.">
 <title>LET'S GO GAMING — Play. Compete. Repeat.</title>
 <style>
+.skip-link{position:absolute;left:12px;top:-60px;z-index:100;background:var(--green);color:#07140e;padding:12px 16px;border-radius:10px;font-weight:900}.skip-link:focus{top:12px}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
 :root{--bg:#090d18;--panel:#111a2b;--panel2:#172238;--line:#26344d;--text:#f4f7ff;--muted:#9eabc2;--green:#7cffb2;--cyan:#66d9ff;--pink:#ff6f91;--radius:20px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#172746 0,transparent 38%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif;min-height:100vh}
 a{color:inherit;text-decoration:none}button,input{font:inherit}button{cursor:pointer}
@@ -132,13 +136,12 @@ html.game-active .game-controls{grid-column:2;grid-row:5}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#games">Skip to games</a>
 <header><div class="nav"><a class="brand" href="#"><span class="brand-mark">🎮</span>LET'S GO <b>GAMING</b></a><nav><a href="#home">Home</a><a href="#games">Games</a><a href="#leaderboard">Leaderboard</a><a href="#about">About</a></nav><div class="nav-actions"><button class="install-app" id="installApp" hidden>⬇ Install app</button><button class="profile-pill" id="profileButton">👤 Create profile</button></div></div></header>
 <main>
 <section class="lobby" id="home">
 <div class="lobby-topbar">
- <div class="lobby-player"><div class="lobby-avatar" id="lobbyAvatar">👾</div><div class="lobby-player-info"><strong id="lobbyName">Guest Player</strong><span>LEVEL 1 · <b>NEW CHALLENGER</b></span><div class="xp-track"><i></i></div></div></div>
- <div class="lobby-resource"><span>🪙</span><strong>2,500</strong><small>COINS</small></div>
- <button class="lobby-resource reward-button" id="dailyReward"><span>🎁</span><strong>FREE</strong><small>REWARDS</small></button>
+ <div class="lobby-player"><div class="lobby-avatar" id="lobbyAvatar">👾</div><div class="lobby-player-info"><strong id="lobbyName">Guest Player</strong><span>LOCAL PLAYER · <b>READY TO PLAY</b></span></div></div>
  <a class="lobby-resource" href="#leaderboard"><span>🏆</span><strong>RANKS</strong><small>LEADERBOARD</small></a>
  <button class="lobby-resource" id="lobbyShop"><span>🛍️</span><strong>SHOP</strong><small>COMING SOON</small></button>
 </div>
@@ -155,9 +158,8 @@ html.game-active .game-controls{grid-column:2;grid-row:5}
  </div>
 </div>
 <div class="lobby-bottom">
- <div class="lobby-shortcut"><span>🎁</span><div><strong>Daily rewards</strong><small>New challenges every day</small></div><b>›</b></div>
  <div class="lobby-shortcut"><span>🏅</span><div><strong>Personal bests</strong><small id="lobbyBest">Your records live here</small></div><b>›</b></div>
- <div class="lobby-shortcut"><span>⚡</span><div><strong>Quick play</strong><small>Jump straight into a game</small></div><b>›</b></div>
+ <a class="lobby-shortcut" href="#games"><span>⚡</span><div><strong>Quick play</strong><small>Browse and launch a game</small></div><b>›</b></a>
 </div>
 <div class="lobby-playbar"><span><i></i> ALL GAMES READY</span><a href="#games">ENTER GAME LIBRARY ↓</a></div>
 </section>
@@ -165,7 +167,7 @@ html.game-active .game-controls{grid-column:2;grid-row:5}
 <section class="lower-grid"><div class="panel" id="leaderboard"><div class="eyebrow">Personal bests</div><h2>🏆 Leaderboard</h2><p>Your top scores on this device.</p><div id="leaderRows"></div></div><div class="panel" id="about"><div class="eyebrow">Player card</div><h2>Your gaming profile</h2><div class="profile-box"><div class="big-avatar" id="profileAvatar">👾</div><div><strong id="profileName">Guest Player</strong><small id="profileLevel">Ready to play</small></div></div><p class="profile-note">Create a player name to personalise your experience. Your profile and scores are saved in this browser on this device. This is a local profile, not an online account yet, so scores do not sync between devices.</p><button class="outline-btn" id="editProfile" style="margin-top:8px">Edit profile</button></div></section>
 </main>
 <footer>© 2026 LET'S GO GAMING · Made for players, powered by fun.</footer>
-<div class="rotate-hint" id="rotateHint"><div class="rotate-card"><span class="rotate-icon">📱</span><strong>Turn your phone sideways</strong><p>Rotate your phone to landscape for the best gaming experience.</p></div></div><div class="modal" id="gameModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-box"><div class="modal-head"><h2 id="modalTitle">Game</h2><button class="close" id="closeModal" aria-label="Close game">×</button></div><div class="game-stage" id="gameStage"></div></div></div>
+<div class="rotate-hint" id="rotateHint"><div class="rotate-card"><span class="rotate-icon">📱</span><strong>Turn your phone sideways</strong><p>Rotate your phone to landscape for the best gaming experience.</p></div></div><div class="modal" id="gameModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-box"><div class="modal-head"><h2 id="modalTitle">Game</h2><button class="close" id="closeModal" aria-label="Close game">×</button></div><div class="game-stage" id="gameStage" aria-live="polite" aria-atomic="false"></div></div></div>
 <div class="modal" id="profileModal" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle"><div class="modal-box" style="max-width:420px"><div class="modal-head"><h2 id="profileModalTitle">Your player profile</h2><button class="close" id="closeProfile" aria-label="Close profile">×</button></div><form id="profileForm"><div class="field"><label for="playerName">PLAYER NAME</label><input id="playerName" maxlength="18" placeholder="Enter a name" required></div><div class="field"><label for="playerAvatar">CHOOSE YOUR AVATAR</label><select id="playerAvatar" class="field input" style="background:#0a1220;color:white;border:1px solid var(--line);padding:12px;border-radius:10px"><option>👾</option><option>🦊</option><option>🐼</option><option>🐯</option><option>🐸</option><option>🤖</option><option>🐲</option><option>👻</option></select></div><button class="primary" type="submit" style="width:100%">Save profile</button><p class="tiny">Your profile is stored locally in this browser. No password or personal information is needed.</p></form></div></div>
 <script>
 const games=[
@@ -199,7 +201,6 @@ function syncLobby(){const a=$('lobbyAvatar'),n=$('lobbyName'),best=$('lobbyBest
 syncLobby();
 $('lobbyProfile').onclick=()=>{$('profileButton').click()};
 document.querySelectorAll('[data-lobby-filter]').forEach(btn=>btn.addEventListener('click',()=>{const f=btn.dataset.lobbyFilter;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x.dataset.filter===f));renderGames();$('games').scrollIntoView({behavior:'smooth'});}));
-$('dailyReward').onclick=()=>alert('Daily rewards are coming soon! Keep playing to build your score.');
 $('lobbyShop').onclick=()=>alert('The player shop is coming soon!');
 let installPrompt=null;
 const installButton=$('installApp');
